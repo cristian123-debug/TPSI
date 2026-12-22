@@ -40,8 +40,57 @@ Il sistema supporta la gestione di base di una biblioteca scolastica: consultazi
 ---
 
 ## 4. Diagramma delle Classi
-*(Da completare nella Lezione 3 con Mermaid)*
+classDiagram
+    direction LR
 
+    class UtenteBiblioteca {
+        -idUtente : String
+        -nome : String
+        -cognome : String
+        -email : String
+        +getNominativo() String
+    }
+
+    class Studente {
+        -matricola : String
+        -classe : String
+        +getMaxPrestiti() int
+    }
+
+    class Docente {
+        {{DA COMPLETARE: aggiungi attributo -dipartimento e metodo +getMaxPrestiti()}}
+    }
+
+    class Libro {
+        -isbn : String
+        -titolo : String
+        -autore : String
+        -annoPubblicazione : int
+        +getScheda() String
+    }
+
+    {{DA COMPLETARE: definisci la classe CopiaLibro con -codiceInventario, -stato, +isDisponibile() e +aggiornaStato(nuovoStato)}}
+
+    class Prestito {
+        -idPrestito : String
+        -dataInizio : Date
+        -dataScadenza : Date
+        -dataRestituzione : Date
+        +isInRitardo() boolean
+        +registraRestituzione(data) void
+    }
+
+    class Bibliotecario {
+        -idOperatore : String
+        -nome : String
+        {{DA COMPLETARE: aggiungi i metodi +registraPrestito(utente, copia) e +registraRestituzione(prestito)}}
+    }
+
+    UtenteBiblioteca <|-- Studente : eredita
+    {{DA COMPLETARE: aggiungi ereditarietà di Docente da UtenteBiblioteca}}
+    {{DA COMPLETARE: aggiungi composizione tra Libro "1" e CopiaLibro "1..*"}}
+    UtenteBiblioteca "1" --> "0..*" Prestito : richiede
+    {{DA COMPLETARE: collega CopiaLibro e Bibliotecario a Prestito con le rispettive molteplicità}}
 ---
 
 ## 5. Diagramma di Sequenza
