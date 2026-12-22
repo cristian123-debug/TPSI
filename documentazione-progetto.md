@@ -2,7 +2,7 @@
 
 **Autore:** Cristian Coco
 **Classe:** 4E
-**Stato avanzamento: **Lezione 3:** Diagramma delle classi
+**Stato avanzamento: Lezione 3:** Diagramma delle classi
 
 ---
 
